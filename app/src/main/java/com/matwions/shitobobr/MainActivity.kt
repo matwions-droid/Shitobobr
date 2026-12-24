@@ -189,6 +189,7 @@ class BeaverOverlayService : Service() {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT)
+        params.alpha = 1f
         params.gravity = Gravity.TOP or Gravity.START
         sceneParams = params
         scene = BeaverScene(this).also { wm.addView(it, params) }
@@ -297,10 +298,13 @@ class BeaverScene(context: Context) : View(context) {
             b.phase+=dt*10f
             if(random.nextFloat()<.012f) { b.vx=(random.nextFloat()-.5f)*2.8f; b.vy=(random.nextFloat()-.5f)*2.2f }
         }
-        val rate=prefs.getInt("rate",5)
-        if(now-lastMess>(2600L-rate*210L).coerceAtLeast(450L) && messes.size<100) {
-            val b=beavers.random()
-            spawnMess(b.x,b.y)
+        // Заповнюємо весь екран приблизно за хвилину: кілька плям за короткий інтервал.
+        if(now-lastMess>=220L && messes.size<720) {
+            repeat(2) {
+                val x=d(10f)+random.nextFloat()*(w-d(20f)).coerceAtLeast(1f)
+                val y=d(12f)+random.nextFloat()*(h-d(24f)).coerceAtLeast(1f)
+                spawnMess(x,y)
+            }
             lastMess=now
         }
         messes.toList().forEach { drawMess(c,it) }
@@ -322,12 +326,15 @@ class BeaverScene(context: Context) : View(context) {
     }
 
     private fun drawMess(c:Canvas,m:Mess) {
-        p.color=Color.rgb(94,48,27); p.alpha=235; c.drawPath(m.path,p)
-        p.color=Color.rgb(151,91,53); p.alpha=130
-        c.drawCircle(m.x-m.radius*.2f,m.y-m.radius*.2f,m.radius*.2f,p); p.alpha=255
+        p.alpha=255
+        p.color=Color.rgb(94,48,27); c.drawPath(m.path,p)
+        p.color=Color.rgb(151,91,53)
+        c.drawCircle(m.x-m.radius*.2f,m.y-m.radius*.2f,m.radius*.2f,p)
+        p.alpha=255
     }
 
     private fun drawBeaver(c:Canvas,b:Beaver) {
+        p.alpha=255
         c.save(); c.translate(b.x,b.y); c.rotate(b.vx*8f)
         p.color=Color.rgb(68,40,27); c.drawOval(-d(21f),d(8f),d(25f),d(26f),p)
         p.color=Color.rgb(132,78,43); c.drawOval(-d(19f),-d(17f),d(20f),d(17f),p)
