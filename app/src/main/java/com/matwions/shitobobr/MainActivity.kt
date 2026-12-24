@@ -155,6 +155,7 @@ class BeaverOverlayService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == "STOP") { stopSelf(); return START_NOT_STICKY }
         if (scene == null) showOverlay()
         return START_STICKY
     }
