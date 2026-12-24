@@ -49,10 +49,10 @@ class MainActivity : Activity() {
                 })
             })
         }
-        addSlider("Кількість бобрів", 12, game.beaverCount, "", { game.beaverCount = max(1, it); game.resetBeavers() })
-        addSlider("Частота плям", 10, game.poopRate, " / 10", { game.poopRate = max(1, it) })
-        addSlider("Розмір плям", 100, game.stainSize, "%", { game.stainSize = max(20, it) })
-        addSlider("Швидкість бобрів", 10, game.beaverSpeed, " / 10", { game.beaverSpeed = max(1, it) })
+        addSlider("Кількість бобрів", 12, game.beaverCount, "", { game.beaverCount = kotlin.math.max(1, it); game.resetBeavers() })
+        addSlider("Частота плям", 10, game.poopRate, " / 10", { game.poopRate = kotlin.math.max(1, it) })
+        addSlider("Розмір плям", 100, game.stainSize, "%", { game.stainSize = kotlin.math.max(20, it) })
+        addSlider("Швидкість бобрів", 10, game.beaverSpeed, " / 10", { game.beaverSpeed = kotlin.math.max(1, it) })
         val sounds = Switch(this).apply { text = "Звукові ефекти (скоро)"; isChecked = false; isEnabled = false }
         panel.addView(sounds)
         AlertDialog.Builder(this)
@@ -134,7 +134,10 @@ class MainActivity : Activity() {
             paint.textSize = d(11f); paint.typeface = Typeface.DEFAULT_BOLD; paint.color = brown
             c.drawText("БОБРОВА НАВАЛА", d(36f), d(69f), paint)
             paint.textAlign = Paint.Align.RIGHT; paint.textSize = d(13f); paint.color = dark
-            c.drawText("🧽 $cleaned очищено", w-d(30f), d(51f), paint); paint.textAlign = Paint.Align.LEFT
+            c.drawText("🧽 $cleaned", w-d(76f), d(51f), paint); paint.textAlign = Paint.Align.LEFT
+            paint.color = brown; c.drawCircle(w-d(39f), d(49f), d(17f), paint)
+            paint.color = Color.WHITE; paint.textSize = d(18f); paint.textAlign = Paint.Align.CENTER
+            c.drawText("⚙", w-d(39f), d(55f), paint); paint.textAlign = Paint.Align.LEFT
             paint.color = Color.rgb(255,255,255); c.drawRoundRect(w-d(112f), d(101f), w-d(16f), d(139f), d(14f), d(14f), paint)
             paint.color = dark; paint.textSize = d(12f); paint.textAlign = Paint.Align.CENTER
             c.drawText(if (paused) "▶ ПРОДОВЖИТИ" else "Ⅱ ПАУЗА", w-d(64f), d(125f), paint); paint.textAlign = Paint.Align.LEFT
