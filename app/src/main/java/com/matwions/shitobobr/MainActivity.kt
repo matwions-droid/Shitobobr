@@ -86,10 +86,19 @@ class MainActivity : Activity() {
 
         init { isFocusable = true; resetBeavers() }
 
+        override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+            super.onSizeChanged(w, h, oldw, oldh)
+            if (w > 0 && h > 0) resetBeavers()
+        }
+
         fun resetBeavers() {
             beavers.clear()
+            val maxX = (width - d(70f)).coerceAtLeast(d(1f))
+            val minY = d(155f)
+            val maxY = (height - d(100f)).coerceAtLeast(minY + d(1f))
             repeat(beaverCount.coerceIn(1, 12)) {
-                beavers.add(Beaver(random.nextFloat() * 800f, random.nextFloat() * 1200f,
+                beavers.add(Beaver(d(35f) + random.nextFloat() * maxX,
+                    minY + random.nextFloat() * (maxY - minY),
                     (random.nextFloat() - .5f) * 3f, (random.nextFloat() - .5f) * 3f, random.nextFloat() * 6f))
             }
             invalidate()
