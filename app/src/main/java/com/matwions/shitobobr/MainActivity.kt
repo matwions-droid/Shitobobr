@@ -63,9 +63,10 @@ class MainActivity : Activity() {
             .show()
     }
 
+    private data class Beaver(var x: Float, var y: Float, var vx: Float, var vy: Float, var phase: Float)
+    private data class Stain(val x: Float, val y: Float, val radius: Float, val path: Path)
+
     inner class BeaverView : View(this) {
-        data class Beaver(var x: Float, var y: Float, var vx: Float, var vy: Float, var phase: Float)
-        data class Stain(val x: Float, val y: Float, val radius: Float, val path: Path)
         private val beavers = mutableListOf<Beaver>()
         private val stains = mutableListOf<Stain>()
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
